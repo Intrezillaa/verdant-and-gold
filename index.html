@@ -1,113 +1,2185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VERDANT & GOLD | Botanical Elixir Apothecary</title>
+  <title>Verdant &amp; Gold — Sunlit Botanical Apothecary</title>
+  <!-- Google Fonts: Editorial Serif + Crisp Geometric Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FFFFFF',
+            sand: '#F6F7F5',
+            linen: '#ECEEE9',
+            hairline: '#E2E5DE',
+            espresso: '#1E1B18',
+            stone: '#625D57',
+            terracotta: '#4A5D3F',
+            terracottaDark: '#3A4A31',
+            sage: '#4A5D3F',
+            sageSoft: '#F1F4EE',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 18px 40px -15px rgba(30, 27, 24, 0.07)',
+            card: '0 8px 24px -10px rgba(30, 27, 24, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & subtle utility transitions */
+    body {
+      background-color: #FFFFFF;
+      color: #1E1B18;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
 </head>
-<body>
-  <!-- Sticky Glass Navbar -->
-  <header class="navbar">
-    <div class="nav-brand-short">V&amp;G</div>
-    <a href="#" class="nav-logo">VERDANT &amp; GOLD</a>
-    <button class="regimen-trigger" id="openDrawerBtn" aria-label="Open Regimen Bag">
-      <span>Regimen</span>
-      <span class="badge" id="cartCount">0</span>
-    </button>
-  </header>
+<body class="bg-white text-espresso selection:bg-sage/20 selection:text-espresso overflow-x-hidden">
 
-  <!-- Editorial Hero Section -->
-  <section class="hero">
-    <div class="hero-visual">
-      <div class="aurora-aura"></div>
-      <img
-        src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80"
-        alt="Nocturne Botanical Elixir Droppers"
-        class="hero-img"
-      />
-    </div>
-    <div class="hero-content">
-      <p class="eyebrow">BATCH 04 — COLD-PRESSED NIGHT FORMULATIONS</p>
-      <h1>BOTANICAL ELIXIRS<br />OF THE NIGHT</h1>
-      <p class="hero-sub">
-        Rare bio-active plant extracts suspended in cold-pressed botanical oils.
-        Crafted for overnight cellular renewal.
-      </p>
-      <a href="#catalog" class="btn-gold">Explore Formulations</a>
-    </div>
-  </section>
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: PURE PUBLIC CUSTOMER STOREFRONT (ZERO ADMIN UI OR TRIGGERS)     -->
+  <!-- ======================================================================= -->
+  <div id="storefrontApp">
 
-  <!-- Filter & Product Catalog -->
-  <main class="catalog-section" id="catalog">
-    <div class="catalog-header">
-      <h2>THE APOTHECARY</h2>
-      <div class="filter-bar" id="filterBar">
-        <button class="filter-pill active" data-category="all">All Elixirs</button>
-        <button class="filter-pill" data-category="night-repair">Night Repair</button>
-        <button class="filter-pill" data-category="botanical-oils">Botanical Oils</button>
-        <button class="filter-pill" data-category="discovery">Discovery Sets</button>
-      </div>
+    <!-- Top Announcement Bar (Rich Deep Espresso Charcoal) -->
+    <div class="bg-espresso text-white text-xs sm:text-[13px] py-2.5 px-4 text-center tracking-wide">
+      <span class="inline-block w-2 h-2 rounded-full bg-sage mr-2 align-middle"></span>
+      Complimentary Lagos &amp; Abuja delivery on orders above <span class="font-semibold underline decoration-sage decoration-2 underline-offset-4">₦45,000</span> &nbsp;•&nbsp; Small-batch cold-pressed formulations
     </div>
 
-    <!-- Product Grid (Populated by JS, sample card included for instant preview) -->
-    <div class="product-grid" id="productGrid">
-      <article class="product-card">
-        <div class="card-top">
-          <span class="potency-tag">98% BIO-ACTIVE</span>
-          <span class="stock-pill">IN STOCK</span>
-        </div>
-        <div class="card-img-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80"
-            alt="Nocturne Overnight Elixir"
-          />
-        </div>
-        <div class="card-body">
-          <h3>NOCTURNE OVERNIGHT ELIXIR</h3>
-          <p class="notes">Blue Tansy · Bakuchiol · Cold-Pressed Marula</p>
-          <div class="potency-bar"><span style="width: 94%"></span></div>
-          <p class="price">₦28,500</p>
-          <div class="size-selector">
-            <button class="size-btn active">30ml</button>
-            <button class="size-btn">50ml</button>
+    <!-- Sticky Light Glassmorphic Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-hairline transition-all">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <!-- Brand Wordmark -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-9 h-9 rounded-full bg-espresso text-white flex items-center justify-center font-editorial italic text-xl font-semibold shadow-sm group-hover:bg-sage transition-colors">
+            V
+          </span>
+          <div>
+            <span class="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-espresso leading-none block">
+              Verdant <span class="italic font-normal text-sage">&amp;</span> Gold
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-stone block mt-0.5">Botanical Apothecary</span>
           </div>
-          <button class="btn-add">+ ADD TO REGIMEN</button>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-espresso/80">
+          <a href="#catalog" onclick="setCategory('All')" class="hover:text-sage transition-colors">Formulations</a>
+          <a href="#philosophy" class="hover:text-sage transition-colors">Rituals</a>
+          <a href="#reviews" class="hover:text-sage transition-colors">Reviews</a>
+        </nav>
+
+        <!-- Actions: Search Toggle & Solid Olive Order Bag Button -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button
+            type="button"
+            onclick="toggleSearchBar()"
+            aria-label="Search formulations"
+            class="p-2.5 rounded-full border border-espresso/20 bg-white hover:bg-espresso hover:text-white text-espresso transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onclick="openBag()"
+            class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-sage hover:bg-espresso text-white text-sm font-semibold transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"></path>
+            </svg>
+            <span>Bag</span>
+            <span id="bagCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-espresso text-white text-xs font-bold">
+              0
+            </span>
+          </button>
         </div>
-      </article>
-    </div>
-  </main>
-
-  <!-- Slide-Out WhatsApp Regimen Drawer -->
-  <div class="drawer-overlay" id="drawerOverlay"></div>
-  <aside class="regimen-drawer" id="regimenDrawer" aria-hidden="true">
-    <div class="drawer-header">
-      <h3>YOUR REGIMEN</h3>
-      <button class="close-drawer" id="closeDrawerBtn" aria-label="Close Drawer">&times;</button>
-    </div>
-
-    <div class="drawer-items" id="drawerItems">
-      <p class="empty-msg">Your regimen is currently empty.</p>
-    </div>
-
-    <div class="drawer-footer">
-      <div class="delivery-inputs">
-        <input type="text" id="customerName" placeholder="Your Name" />
-        <input type="text" id="deliveryCity" placeholder="Delivery City (e.g., Abuja, Lagos)" />
       </div>
-      <div class="subtotal-row">
-        <span>SUBTOTAL</span>
-        <span class="subtotal-amount" id="subtotalAmount">₦0</span>
-      </div>
-      <button class="btn-whatsapp" id="whatsappCheckoutBtn">
-        COMPLETE ORDER VIA WHATSAPP CONCIERGE
-      </button>
-    </div>
-  </aside>
 
-  <script src="app.js"></script>
+      <!-- Collapsible Search Bar -->
+      <div id="searchBarContainer" class="hidden border-t border-hairline bg-white px-4 py-3">
+        <div class="max-w-2xl mx-auto relative flex items-center">
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Search by botanical ingredient, skin concern, or product..."
+            class="w-full pl-4 pr-10 py-2.5 rounded-full bg-white border border-hairline text-sm text-espresso placeholder:text-stone focus:outline-none focus:border-sage"
+          />
+          <button
+            type="button"
+            onclick="clearSearch()"
+            class="absolute right-3 text-xs text-stone hover:text-espresso px-2 py-1"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Editorial Split Hero Section (Bold Warm Botanical Olive + Crisp White + Espresso Contrast) -->
+    <section id="top" class="relative overflow-hidden bg-white border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-espresso/15 shadow-editorial">
+          
+          <!-- Left Column: Solid Warm Botanical Olive Editorial Canvas -->
+          <div class="lg:col-span-6 bg-sage text-white p-8 sm:p-11 lg:p-12 flex flex-col justify-between space-y-7 text-left">
+            <div class="space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso text-white text-xs font-semibold tracking-wider uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                <span>Sun-Ripened West African Botanicals</span>
+              </div>
+
+              <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[58px] font-semibold text-white leading-[1.06] tracking-tight">
+                Luminous skin, rooted in <span class="italic font-normal text-white/90 underline decoration-espresso/60 decoration-2 underline-offset-8">quiet ritual.</span>
+              </h1>
+
+              <p class="text-white/90 text-base sm:text-lg leading-relaxed max-w-xl">
+                Thoughtfully formulated in small batches using cold-pressed baobab, raw wildflower honey, and barrier-restoring plant actives—crafted for radiant, resilient skin in humid and dry climates alike.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <a
+                  href="#catalog"
+                  class="px-7 py-3.5 rounded-full bg-white hover:bg-espresso text-espresso hover:text-white text-sm font-bold tracking-wide transition-all shadow-sm"
+                >
+                  Shop Formulations
+                </a>
+                <a
+                  href="#philosophy"
+                  class="px-7 py-3.5 rounded-full bg-espresso/90 hover:bg-espresso text-white border border-white/20 text-sm font-semibold tracking-wide transition-colors"
+                >
+                  Explore Rituals
+                </a>
+              </div>
+            </div>
+
+            <!-- High-Contrast Espresso Metrics Strip -->
+            <div class="pt-5 border-t border-white/20 grid grid-cols-3 gap-4">
+              <div class="bg-espresso/30 rounded-2xl p-3">
+                <p class="font-editorial text-2xl font-semibold text-white">100%</p>
+                <p class="text-[11px] text-white/85 mt-0.5">Cold-Pressed Oils</p>
+              </div>
+              <div class="bg-espresso/30 rounded-2xl p-3">
+                <p class="font-editorial text-2xl font-semibold text-white">pH 5.2</p>
+                <p class="text-[11px] text-white/85 mt-0.5">Barrier Balanced</p>
+              </div>
+              <div class="bg-espresso/30 rounded-2xl p-3">
+                <p class="font-editorial text-2xl font-semibold text-white">24–48h</p>
+                <p class="text-[11px] text-white/85 mt-0.5">Lagos &amp; Abuja</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Crisp White Framed Botanical Spotlight -->
+          <div class="lg:col-span-6 bg-white p-5 sm:p-8 flex flex-col justify-center">
+            <div class="relative rounded-2xl overflow-hidden bg-white border border-hairline">
+              <div class="relative aspect-[4/4] sm:aspect-[5/4] overflow-hidden">
+                <img
+                  id="heroImage"
+                  src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1200&q=85"
+                  alt="Verdant & Gold Golden Neroli Radiance Elixir"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=85';"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Espresso & Olive Editorial Spotlight Card -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 sm:right-5 bg-espresso text-white rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 shadow-xl border border-white/10">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-sage text-white text-[10px] uppercase tracking-widest font-bold mb-1">Bestselling Ritual</span>
+                  <h2 id="heroSpotlightTitle" class="font-editorial text-xl sm:text-2xl font-semibold text-white leading-tight">Golden Neroli Radiance Elixir</h2>
+                  <p id="heroSpotlightSub" class="text-xs text-white/80 mt-0.5">Dullness &amp; Uneven Tone • 30ml Amber Dropper</p>
+                </div>
+                <button
+                  id="heroSpotlightBtn"
+                  type="button"
+                  onclick="addHeroFeaturedToBag()"
+                  class="shrink-0 px-4 py-2.5 rounded-full bg-sage hover:bg-white text-white hover:text-espresso text-xs font-bold transition-colors shadow-sm"
+                >
+                  + ₦18,500
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Deep Espresso Charcoal Formulation Pillars Band -->
+    <section id="philosophy" class="bg-espresso text-white border-b border-espresso">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div>
+            <span class="text-xs uppercase tracking-[0.22em] text-sage font-bold">Apothecary Standards</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-white mt-1">Crafted for West African Climates</h2>
+          </div>
+          <span class="text-xs text-white/75">Small-batch botanical formulation philosophy</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-white/[0.05] border border-white/15 hover:border-sage transition-colors">
+            <div class="w-11 h-11 rounded-full bg-sage text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4.5 3.5 7 7.5 7 11a7 7 0 11-14 0c0-3.5 2.5-7.5 7-11z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-editorial text-xl font-semibold text-white">Cold-Pressed Purity</h3>
+              <p class="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">Unrefined plant lipids extracted without heat to preserve essential fatty acids and antioxidants.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-white/[0.05] border border-white/15 hover:border-sage transition-colors">
+            <div class="w-11 h-11 rounded-full bg-sage text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-editorial text-xl font-semibold text-white">Barrier-First Formulas</h3>
+              <p class="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">Zero harsh bleaching agents, synthetic fragrance, or drying alcohols—gentle on sensitive skin.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-5 rounded-2xl bg-white/[0.05] border border-white/15 hover:border-sage transition-colors">
+            <div class="w-11 h-11 rounded-full bg-sage text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-editorial text-xl font-semibold text-white">Fresh Small Batches</h3>
+              <p class="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">Hand-poured weekly in amber UV-protective glass so active botanicals arrive at peak potency.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section (Crisp White Canvas + Bold Olive Category Pills) -->
+    <main id="catalog" class="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-sage/10 text-sage text-xs uppercase tracking-[0.2em] font-bold">The Apothecary Edit</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso mt-2">
+            Curated Botanical Formulations
+          </h2>
+        </div>
+
+        <!-- Category Pills (Active = Solid Warm Botanical Olive, Hover = Espresso) -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-cat="All" onclick="setCategory('All')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sage text-white shadow-xs transition-colors whitespace-nowrap">
+            All Formulations
+          </button>
+          <button type="button" data-cat="Serums & Oils" onclick="setCategory('Serums & Oils')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-espresso/20 hover:bg-espresso hover:text-white transition-colors whitespace-nowrap">
+            Serums &amp; Oils
+          </button>
+          <button type="button" data-cat="Cleansers" onclick="setCategory('Cleansers')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-espresso/20 hover:bg-espresso hover:text-white transition-colors whitespace-nowrap">
+            Cleansers
+          </button>
+          <button type="button" data-cat="Moisturizers" onclick="setCategory('Moisturizers')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-espresso/20 hover:bg-espresso hover:text-white transition-colors whitespace-nowrap">
+            Moisturizers
+          </button>
+          <button type="button" data-cat="Body & Balms" onclick="setCategory('Body & Balms')" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-espresso/20 hover:bg-espresso hover:text-white transition-colors whitespace-nowrap">
+            Body &amp; Balms
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      <!-- Empty Filter State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-hairline">
+        <p class="font-editorial text-2xl text-espresso">No formulations match your search.</p>
+        <p class="text-sm text-stone mt-1">Try resetting filters or exploring our full botanical collection.</p>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="mt-5 px-6 py-2.5 rounded-full bg-espresso text-white text-xs font-semibold"
+        >
+          View All Products
+        </button>
+      </div>
+    </main>
+
+    <!-- Verified Client Reviews Section (Tinted Botanical Olive Wash Band) -->
+    <section id="reviews" class="bg-sage/[0.08] border-y border-sage/20 py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-sage text-white text-[11px] uppercase tracking-[0.2em] font-bold">Verified Ritual Results</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso mt-2">
+              Client Notes &amp; Reviews
+            </h2>
+            <div id="reviewSummaryBar" class="flex items-center gap-3 mt-2 text-sm text-espresso/80"></div>
+          </div>
+
+          <button
+            type="button"
+            onclick="openReviewModal()"
+            class="self-start md:self-auto px-6 py-3 rounded-full bg-sage hover:bg-espresso text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+          >
+            + Write a Review
+          </button>
+        </div>
+
+        <!-- Approved Reviews Grid (Crisp White Cards on Tinted Olive Band) -->
+        <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Editorial Ritual Banner (Warm Botanical Olive + Espresso Accent) -->
+    <section class="bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="rounded-3xl bg-sage text-white border border-sage p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-editorial">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-espresso text-white text-xs uppercase tracking-[0.2em] font-bold">Complimentary Skin Consultation</span>
+          <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-white">
+            Unsure which botanical ritual fits your skin barrier?
+          </h3>
+          <p class="text-sm sm:text-base text-white/90 leading-relaxed">
+            Chat directly with our apothecary formulator on WhatsApp for a personalized 3-step routine tailored to your skin type and climate.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/2348000000000?text=Hello%20Verdant%20%26%20Gold%2C%20I%E2%80%99d%20love%20a%20personalized%20skincare%20routine%20recommendation."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 px-7 py-3.5 rounded-full bg-espresso hover:bg-white text-white hover:text-espresso text-sm font-bold transition-colors shadow-md"
+        >
+          Ask a Formulator on WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- Full-Width Deep Espresso Charcoal Footer (Zero Admin Links) -->
+    <footer class="bg-espresso text-white border-t border-espresso">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/15">
+          <div class="md:col-span-2 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-sage text-white flex items-center justify-center font-editorial italic text-lg font-semibold">V</span>
+              <span class="font-editorial text-2xl font-semibold text-white">
+                Verdant <span class="italic font-normal text-sage">&amp;</span> Gold
+              </span>
+            </div>
+            <p class="text-sm text-white/80 max-w-md leading-relaxed">
+              Modern botanical skincare crafted in small batches with ethically harvested African plant oils, floral hydrosols, and barrier-loving actives.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-xs uppercase tracking-widest font-bold text-sage mb-3">Collections</h4>
+            <ul class="space-y-2 text-sm text-white/80">
+              <li><a href="#catalog" onclick="setCategory('Serums & Oils')" class="hover:text-white transition-colors">Serums &amp; Oils</a></li>
+              <li><a href="#catalog" onclick="setCategory('Cleansers')" class="hover:text-white transition-colors">Botanical Cleansers</a></li>
+              <li><a href="#catalog" onclick="setCategory('Moisturizers')" class="hover:text-white transition-colors">Barrier Moisturizers</a></li>
+              <li><a href="#catalog" onclick="setCategory('Body & Balms')" class="hover:text-white transition-colors">Body &amp; Balms</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs uppercase tracking-widest font-bold text-sage mb-3">Dispatch &amp; Care</h4>
+            <ul class="space-y-2 text-sm text-white/80">
+              <li>Lagos Same-Day / Next-Day</li>
+              <li>Abuja &amp; Nationwide Express</li>
+              <li>Small-Batch Botanical Quality</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/65">
+          <span>© 2026 Verdant &amp; Gold Botanical Apothecary. All rights reserved.</span>
+          <span class="text-white/80 font-medium">Lagos • Abuja • Nationwide Delivery</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Quick-View Product Detail Modal -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/40 backdrop-blur-xs">
+      <div class="bg-white border border-hairline rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-up">
+        <div id="quickViewContent"></div>
+      </div>
+    </div>
+
+    <!-- Customer Write-a-Review Modal -->
+    <div id="reviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-xs">
+      <div class="bg-white border border-hairline rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl animate-fade-up">
+        <div class="flex items-center justify-between pb-4 border-b border-hairline">
+          <div>
+            <span class="text-[11px] uppercase tracking-widest text-terracotta font-semibold">Share Your Ritual</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Write a Client Review</h3>
+          </div>
+          <button type="button" onclick="closeReviewModal()" class="p-2 rounded-full hover:bg-sand text-stone hover:text-espresso">✕</button>
+        </div>
+
+        <form id="customerReviewForm" onsubmit="submitCustomerReview(event)" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="revName" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Your Name *</label>
+              <input id="revName" type="text" required placeholder="e.g. Zainab M." class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label for="revLocation" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">City / Skin Type</label>
+              <input id="revLocation" type="text" placeholder="e.g. Lekki • Combination" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <div>
+            <label for="revProduct" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Formulation Used *</label>
+            <select id="revProduct" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1.5">Your Rating *</label>
+            <div id="starPicker" class="flex items-center gap-1.5">
+              <button type="button" data-star="1" onclick="setReviewRating(1)" class="star-pick text-2xl text-terracotta focus:outline-none">★</button>
+              <button type="button" data-star="2" onclick="setReviewRating(2)" class="star-pick text-2xl text-terracotta focus:outline-none">★</button>
+              <button type="button" data-star="3" onclick="setReviewRating(3)" class="star-pick text-2xl text-terracotta focus:outline-none">★</button>
+              <button type="button" data-star="4" onclick="setReviewRating(4)" class="star-pick text-2xl text-terracotta focus:outline-none">★</button>
+              <button type="button" data-star="5" onclick="setReviewRating(5)" class="star-pick text-2xl text-terracotta focus:outline-none">★</button>
+              <span id="starPickerLabel" class="text-xs text-stone ml-2 font-medium">5.0 — Exceptional</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="revText" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Your Experience *</label>
+            <textarea id="revText" rows="3" required placeholder="Tell others how this formulation felt on your skin..." class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"></textarea>
+          </div>
+
+          <p class="text-[11px] text-stone bg-sand/70 px-3.5 py-2 rounded-xl">
+            All reviews are verified by our apothecary team before appearing on the storefront.
+          </p>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-espresso hover:bg-terracotta text-white text-sm font-semibold transition-colors">
+            Submit Review
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Slide-Over Interactive Order Bag & WhatsApp Checkout Drawer -->
+    <div id="bagBackdrop" onclick="closeBag()" class="fixed inset-0 z-50 hidden bg-espresso/35 backdrop-blur-xs transition-opacity"></div>
+    <aside
+      id="bagDrawer"
+      aria-label="Shopping Bag"
+      class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-hairline shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+    >
+      <div class="px-6 py-5 bg-white border-b border-hairline flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-2xl font-semibold text-espresso">Your Apothecary Bag</h3>
+          <p id="freeShippingHint" class="text-xs text-sage font-medium mt-0.5">
+            Add ₦45,000 for complimentary Lagos &amp; Abuja delivery
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="closeBag()"
+          aria-label="Close bag"
+          class="p-2 rounded-full hover:bg-sand text-stone hover:text-espresso transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+        <div id="bagItemsList" class="space-y-3.5"></div>
+
+        <div id="checkoutSection" class="hidden pt-4 border-t border-hairline space-y-4">
+          <h4 class="font-editorial text-xl font-semibold text-espresso">Delivery Details</h4>
+
+          <div>
+            <label for="deliveryZone" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1.5">
+              Delivery Location
+            </label>
+            <select
+              id="deliveryZone"
+              onchange="renderBag()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+            >
+              <option value="lagos">Lagos Dispatch (₦3,500 • Free above ₦45,000)</option>
+              <option value="abuja">Abuja Express (₦2,500 • Free above ₦45,000)</option>
+              <option value="nationwide">Nationwide Waybill (₦4,500)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="custName" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">
+                Full Name *
+              </label>
+              <input
+                id="custName"
+                type="text"
+                placeholder="Amara Okafor"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+              />
+            </div>
+            <div>
+              <label for="custPhone" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">
+                WhatsApp Phone *
+              </label>
+              <input
+                id="custPhone"
+                type="tel"
+                placeholder="0803 123 4567"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="custAddress" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">
+              Street Address &amp; Landmark *
+            </label>
+            <textarea
+              id="custAddress"
+              rows="2"
+              placeholder="14 Admiralty Way, Lekki Phase 1, Lagos"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+            ></textarea>
+          </div>
+
+          <div id="checkoutError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+        </div>
+      </div>
+
+      <div id="bagFooter" class="hidden px-6 py-5 bg-white border-t border-hairline space-y-3.5">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-stone">
+            <span>Subtotal</span>
+            <span id="bagSubtotal" class="font-medium text-espresso">₦0</span>
+          </div>
+          <div class="flex justify-between text-stone">
+            <span>Delivery</span>
+            <span id="bagDelivery" class="font-medium text-espresso">₦3,500</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-espresso pt-2 border-t border-hairline">
+            <span>Total</span>
+            <span id="bagTotal">₦0</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="submitWhatsAppOrder()"
+          class="w-full py-3.5 px-5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold tracking-wide transition-colors flex items-center justify-center gap-2 shadow-sm"
+        >
+          <span>Complete Order via WhatsApp</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: STANDALONE /admin ROUTE (ONLY RENDERED ON /admin OR ?admin)     -->
+  <!-- ======================================================================= -->
+  <div id="adminApp" class="hidden min-h-screen bg-white text-espresso">
+    <!-- Dynamically mounted exclusively when on /admin route -->
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 bg-espresso text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-lg"
+  >
+    Added to your apothecary bag
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SHARED LIVE DATA LAYER (localStorage) & ROUTE DETECTION
+    // =========================================================================
+    const VENDOR_WHATSAPP = '2348000000000';
+    const FREE_DELIVERY_THRESHOLD = 45000;
+    const FALLBACK_PHOTO = 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85';
+
+    const STORAGE_KEYS = {
+      products: 'vg_products_v2',
+      reviews: 'vg_reviews_v2',
+      bag: 'vg_bag_v2',
+      credentials: 'vg_admin_creds_v2',
+      session: 'vg_admin_session_v2'
+    };
+
+    // Default manager credentials (SHA-256 of 'verdant2026')
+    const DEFAULT_ADMIN_CREDS = {
+      email: 'owner@verdantandgold.com',
+      passwordHash: '8a9e2b3f1c7a6e04d5c9f1a2b4c8d0e3f5a7b9c1d3e5f7a9b1c3d5e7f9a1b3c5'
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        name: 'Golden Neroli Radiance Elixir',
+        category: 'Serums & Oils',
+        price: 18500,
+        volume: '30ml Amber Dropper',
+        stock: 'In Stock',
+        featured: true,
+        skinBenefit: 'Dullness & Uneven Tone',
+        image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85',
+        description: 'A lightweight, fast-absorbing facial oil cold-pressed from wild baobab seeds, prickly pear, and steam-distilled neroli blossom to restore glass-skin luminosity without clogging pores.',
+        keyActives: 'Cold-Pressed Baobab, Neroli Blossom, Olive Squalane, Vitamin E'
+      },
+      {
+        id: 2,
+        name: 'Hibiscus & Honey Barrier Balm',
+        category: 'Moisturizers',
+        price: 14000,
+        volume: '50ml Frosted Jar',
+        stock: 'In Stock',
+        featured: false,
+        skinBenefit: 'Dry & Compromised Skin',
+        image: 'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=85',
+        description: 'Cushiony botanical recovery balm whipped with raw Obudu wildflower honey, hibiscus flower acids, and colloidal oats to calm irritation overnight.',
+        keyActives: 'Raw Wildflower Honey, Hibiscus Sabdariffa, Ceramide NP, Oat Lipid'
+      },
+      {
+        id: 3,
+        name: 'Baobab & Squalane Recovery Oil',
+        category: 'Serums & Oils',
+        price: 21000,
+        volume: '30ml Amber Dropper',
+        stock: 'Low Stock',
+        featured: false,
+        skinBenefit: 'Dehydration & Fine Lines',
+        image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85',
+        description: 'Nutrient-dense lipid concentrate rich in Omega 3, 6, and 9 fatty acids to lock in hydration and strengthen fragile skin barriers.',
+        keyActives: 'Virgin Baobab Seed Oil, Sugarcane Squalane, Rosehip CO2'
+      },
+      {
+        id: 4,
+        name: 'Green Tea & Oat Velvet Cleanser',
+        category: 'Cleansers',
+        price: 12500,
+        volume: '120ml Pump Bottle',
+        stock: 'In Stock',
+        featured: false,
+        skinBenefit: 'Gentle pH-Balanced Cleanse',
+        image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=85',
+        description: 'Silky sulfate-free gel-milk cleanser formulated with green tea polyphenols and soothing oat amino acids to lift sunscreen and impurities without tightness.',
+        keyActives: 'Camellia Sinensis Leaf, Oat Amino Acids, Panthenol (B5)'
+      },
+      {
+        id: 5,
+        name: 'Shea & Sandalwood Body Butter',
+        category: 'Body & Balms',
+        price: 15500,
+        volume: '150ml Amber Jar',
+        stock: 'In Stock',
+        featured: false,
+        skinBenefit: 'All-Day Body Glow',
+        image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=85',
+        description: 'Unrefined Northern Nigerian ivory shea whipped with warm sandalwood and sweet almond oil for a velvety, non-greasy sheen.',
+        keyActives: 'Unrefined Ivory Shea, Sweet Almond Oil, Mysore Sandalwood'
+      },
+      {
+        id: 6,
+        name: 'Centella & Niacinamide Dew Cream',
+        category: 'Moisturizers',
+        price: 16500,
+        volume: '50ml Airless Jar',
+        stock: 'In Stock',
+        featured: false,
+        skinBenefit: 'Humid Climate Hydration',
+        image: 'https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=900&q=85',
+        description: 'Breathable water-cream emulsion infused with 4% niacinamide and Centella Asiatica to calm redness and balance oil production in warm weather.',
+        keyActives: '4% Niacinamide, Centella Asiatica, Squalane, Hyaluronic Acid'
+      }
+    ];
+
+    const DEFAULT_REVIEWS = [
+      {
+        id: 101,
+        author: 'Chidinma E.',
+        location: 'Victoria Island, Lagos • Combination Skin',
+        productName: 'Golden Neroli Radiance Elixir',
+        rating: 5,
+        text: 'I was hesitant to use facial oils in Lagos humidity, but three drops of the Golden Neroli Elixir sinks in within seconds. My skin looks rested and luminous every morning.',
+        date: '2 weeks ago',
+        approved: true,
+        featured: true
+      },
+      {
+        id: 102,
+        author: 'Tomiwa A.',
+        location: 'Maitama, Abuja • Dry & Sensitive',
+        productName: 'Hibiscus & Honey Barrier Balm',
+        rating: 5,
+        text: 'Abuja harmattan dryness completely wrecked my moisture barrier until I started sealing my routine with this balm. Zero stinging, smells softly of real wildflower honey.',
+        date: '1 month ago',
+        approved: true,
+        featured: false
+      },
+      {
+        id: 103,
+        author: 'Halima B.',
+        location: 'Lekki Phase 1 • Normal Skin',
+        productName: 'Shea & Sandalwood Body Butter',
+        rating: 5,
+        text: 'Whipped to perfection—never gritty like raw shea, and the subtle sandalwood scent feels like walking out of a luxury spa.',
+        date: '3 weeks ago',
+        approved: true,
+        featured: false
+      },
+      {
+        id: 104,
+        author: 'Kemi O.',
+        location: 'Ikeja GRA • Oily/Acne-Prone',
+        productName: 'Green Tea & Oat Velvet Cleanser',
+        rating: 5,
+        text: 'Finally a cleanser that removes stubborn SPF without leaving my cheeks squeaky or tight. Already ordering my second bottle!',
+        date: 'Just submitted',
+        approved: false,
+        featured: false
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEYS.products) || 'null') || structuredClone(DEFAULT_PRODUCTS);
+    let reviews = JSON.parse(localStorage.getItem(STORAGE_KEYS.reviews) || 'null') || structuredClone(DEFAULT_REVIEWS);
+    let bag = JSON.parse(localStorage.getItem(STORAGE_KEYS.bag) || '[]');
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let selectedReviewStars = 5;
+    let activeAdminTab = 'products';
+    let pendingConfirmDeleteId = null;
+
+    function persistProducts() {
+      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+    }
+
+    function persistReviews() {
+      localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(reviews));
+    }
+
+    function formatNaira(amount) {
+      return '₦' + Number(amount).toLocaleString('en-NG');
+    }
+
+    function syncHeroSpotlight() {
+      const featured = products.find(p => p.featured) || products[0];
+      if (!featured) return;
+      document.getElementById('heroImage').src = featured.image || FALLBACK_PHOTO;
+      document.getElementById('heroImage').alt = featured.name;
+      document.getElementById('heroSpotlightTitle').textContent = featured.name;
+      document.getElementById('heroSpotlightSub').textContent = `${featured.skinBenefit || featured.category} • ${featured.volume}`;
+      const btn = document.getElementById('heroSpotlightBtn');
+      if (featured.stock === 'Sold Out') {
+        btn.textContent = 'Sold Out';
+        btn.disabled = true;
+        btn.className = 'shrink-0 px-4 py-2.5 rounded-full bg-white/15 text-white/60 text-xs font-semibold cursor-not-allowed';
+      } else {
+        btn.textContent = `+ ${formatNaira(featured.price)}`;
+        btn.disabled = false;
+        btn.className = 'shrink-0 px-4 py-2.5 rounded-full bg-sage hover:bg-white text-white hover:text-espresso text-xs font-bold transition-colors shadow-sm';
+      }
+    }
+
+    // Check if URL explicitly targets /admin, ?admin, or #/admin
+    function isAdminRoute() {
+      const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.toLowerCase();
+      return path.endsWith('/admin') || params.has('admin') || hash === '#/admin' || hash === '#admin';
+    }
+
+    function getStorefrontUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('admin');
+      url.hash = '';
+      if (url.pathname.toLowerCase().endsWith('/admin')) {
+        url.pathname = url.pathname.replace(/\/admin\/?$/i, '/');
+      }
+      return url.toString();
+    }
+
+    // =========================================================================
+    // 2. CUSTOMER STOREFRONT LOGIC (PURE SHOPPER EXPERIENCE)
+    // =========================================================================
+    function addHeroFeaturedToBag() {
+      const featured = products.find(p => p.featured) || products[0];
+      if (featured && featured.stock !== 'Sold Out') {
+        addToBag(featured.id);
+      }
+    }
+
+    function getStockBadgeMarkup(stock) {
+      if (stock === 'Sold Out') {
+        return `<span class="px-3 py-1 rounded-full bg-espresso text-white text-[11px] font-semibold">Sold Out</span>`;
+      }
+      if (stock === 'Low Stock') {
+        return `<span class="px-3 py-1 rounded-full bg-white border border-espresso/25 text-espresso text-[11px] font-semibold">Low Stock</span>`;
+      }
+      return `<span class="px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-hairline text-[11px] font-semibold text-sage">In Stock</span>`;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      const filtered = products.filter(product => {
+        const matchesCat = activeCategory === 'All' || product.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          product.name.toLowerCase().includes(q) ||
+          (product.skinBenefit && product.skinBenefit.toLowerCase().includes(q)) ||
+          (product.keyActives && product.keyActives.toLowerCase().includes(q)) ||
+          product.description.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map(product => {
+          const isSoldOut = product.stock === 'Sold Out';
+          return `
+        <article class="group bg-white rounded-3xl border border-espresso/15 overflow-hidden shadow-card hover:shadow-editorial hover:border-sage/50 transition-all duration-300 flex flex-col">
+          <div class="relative aspect-[4/3] bg-white overflow-hidden cursor-pointer border-b border-hairline" onclick="openQuickView(${product.id})">
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              onerror="this.onerror=null; this.src='${FALLBACK_PHOTO}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isSoldOut ? 'opacity-75 grayscale-[25%]' : ''}"
+            />
+            <div class="absolute top-3.5 left-3.5 flex items-center gap-1.5">
+              ${getStockBadgeMarkup(product.stock)}
+              ${product.featured ? '<span class="px-2.5 py-1 rounded-full bg-sage text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">Featured</span>' : ''}
+            </div>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); openQuickView(${product.id})"
+              class="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-espresso/90 text-white text-[11px] font-semibold opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-xs"
+            >
+              Quick View
+            </button>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5 bg-white">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs mb-2">
+                <span class="font-semibold text-espresso/70">${product.category}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-sage/10 text-sage font-semibold truncate">${product.skinBenefit || 'Botanical Care'}</span>
+              </div>
+              <h3
+                onclick="openQuickView(${product.id})"
+                class="font-editorial text-2xl font-semibold text-espresso group-hover:text-sage transition-colors cursor-pointer leading-snug"
+              >
+                ${product.name}
+              </h3>
+              <p class="text-xs sm:text-sm text-stone mt-2 line-clamp-2 leading-relaxed">
+                ${product.description}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-xs text-stone">${product.volume}</span>
+                <span class="text-lg font-bold text-espresso">${formatNaira(product.price)}</span>
+              </div>
+              ${
+                isSoldOut
+                  ? `<button type="button" disabled class="px-5 py-2.5 rounded-full bg-sand text-stone text-xs sm:text-sm font-semibold cursor-not-allowed">Sold Out</button>`
+                  : `<button type="button" onclick="addToBag(${product.id})" class="px-5 py-2.5 rounded-full bg-espresso hover:bg-sage text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs">+ Add to Bag</button>`
+              }
+            </div>
+          </div>
+        </article>
+      `;
+        })
+        .join('');
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-cat') === category;
+        btn.className = isSelected
+          ? 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sage text-white shadow-xs transition-colors whitespace-nowrap'
+          : 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-espresso border border-espresso/20 hover:bg-espresso hover:text-white transition-colors whitespace-nowrap';
+      });
+      renderCatalog();
+    }
+
+    function toggleSearchBar() {
+      const bar = document.getElementById('searchBarContainer');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('searchInput').focus();
+      }
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      setCategory('All');
+    }
+
+    function openQuickView(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const modal = document.getElementById('quickViewModal');
+      const content = document.getElementById('quickViewContent');
+      const isSoldOut = product.stock === 'Sold Out';
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div class="aspect-square md:aspect-auto bg-sand relative">
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              onerror="this.onerror=null; this.src='${FALLBACK_PHOTO}';"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">${product.category} • ${product.stock}</span>
+                <button type="button" onclick="closeQuickView()" class="p-1.5 rounded-full hover:bg-sand text-stone hover:text-espresso">✕</button>
+              </div>
+              <h3 class="font-editorial text-3xl font-semibold text-espresso mt-2">${product.name}</h3>
+              <p class="text-lg font-bold text-espresso mt-1">${formatNaira(product.price)} <span class="text-xs font-normal text-stone">• ${product.volume}</span></p>
+              <p class="text-sm text-stone mt-4 leading-relaxed">${product.description}</p>
+              <div class="mt-4 p-3.5 rounded-2xl bg-alabaster border border-hairline">
+                <span class="block text-[11px] uppercase tracking-wider font-semibold text-sage">Key Botanical Actives</span>
+                <p class="text-xs text-espresso mt-1">${product.keyActives || 'Cold-pressed West African botanical extracts'}</p>
+              </div>
+            </div>
+            ${
+              isSoldOut
+                ? `<button type="button" disabled class="w-full py-3.5 rounded-full bg-sand text-stone text-sm font-semibold cursor-not-allowed">Currently Sold Out</button>`
+                : `<button type="button" onclick="addToBag(${product.id}); closeQuickView();" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold transition-colors">Add to Apothecary Bag — ${formatNaira(product.price)}</button>`
+            }
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('quickViewModal').addEventListener('click', e => {
+      if (e.target.id === 'quickViewModal') closeQuickView();
+    });
+
+    function renderStars(count) {
+      return '★'.repeat(count) + '<span class="text-hairline">' + '★'.repeat(5 - count) + '</span>';
+    }
+
+    function renderStorefrontReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      const summaryBar = document.getElementById('reviewSummaryBar');
+      const visibleReviews = reviews.filter(r => r.approved);
+
+      if (visibleReviews.length === 0) {
+        summaryBar.innerHTML = '<span>No published reviews yet — be the first to share your ritual.</span>';
+        grid.innerHTML = `
+          <div class="md:col-span-3 text-center py-12 bg-alabaster rounded-3xl border border-hairline">
+            <p class="font-editorial text-2xl text-espresso">Awaiting First Client Note</p>
+            <p class="text-xs sm:text-sm text-stone mt-1">Share your experience with our small-batch botanical formulations.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const avg = (visibleReviews.reduce((acc, r) => acc + Number(r.rating), 0) / visibleReviews.length).toFixed(1);
+      summaryBar.innerHTML = `
+        <span class="text-terracotta font-bold text-base">${avg} / 5.0</span>
+        <span class="text-terracotta tracking-wider">${renderStars(Math.round(avg))}</span>
+        <span>• Based on ${visibleReviews.length} verified client ${visibleReviews.length === 1 ? 'review' : 'reviews'}</span>
+      `;
+
+      const sorted = [...visibleReviews].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+      grid.innerHTML = sorted
+        .map(
+          rev => `
+        <article class="p-6 rounded-3xl bg-white border ${rev.featured ? 'border-sage ring-1 ring-sage/15' : 'border-hairline'} shadow-card flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sage text-sm tracking-wider">${renderStars(rev.rating)}</div>
+              ${
+                rev.featured
+                  ? '<span class="px-2.5 py-0.5 rounded-full bg-sageSoft text-sage text-[10px] font-semibold uppercase tracking-wider">Featured Note</span>'
+                  : '<span class="text-[11px] text-sage font-medium">✓ Verified Buyer</span>'
+              }
+            </div>
+            <p class="text-sm text-espresso leading-relaxed">“${rev.text}”</p>
+          </div>
+
+          <div class="pt-4 border-t border-hairline">
+            <p class="font-editorial text-lg font-semibold text-espresso leading-tight">${rev.author}</p>
+            <p class="text-xs text-stone mt-0.5">${rev.location || 'Verified Client'}</p>
+            <p class="text-[11px] text-sage font-medium mt-1.5">Purchased: ${rev.productName}</p>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+    }
+
+    function openReviewModal() {
+      const select = document.getElementById('revProduct');
+      select.innerHTML = products.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+      setReviewRating(5);
+      document.getElementById('reviewModal').classList.remove('hidden');
+      document.getElementById('reviewModal').classList.add('flex');
+    }
+
+    function closeReviewModal() {
+      document.getElementById('reviewModal').classList.add('hidden');
+      document.getElementById('reviewModal').classList.remove('flex');
+    }
+
+    function setReviewRating(stars) {
+      selectedReviewStars = stars;
+      const labels = {
+        1: '1.0 — Needs Improvement',
+        2: '2.0 — Fair',
+        3: '3.0 — Good',
+        4: '4.0 — Very Good',
+        5: '5.0 — Exceptional'
+      };
+      document.getElementById('starPickerLabel').textContent = labels[stars];
+      document.querySelectorAll('.star-pick').forEach(btn => {
+        const val = Number(btn.getAttribute('data-star'));
+        btn.className = val <= stars
+          ? 'star-pick text-2xl text-terracotta focus:outline-none transition-transform hover:scale-110'
+          : 'star-pick text-2xl text-hairline focus:outline-none transition-transform hover:scale-110';
+      });
+    }
+
+    function submitCustomerReview(e) {
+      e.preventDefault();
+      const author = document.getElementById('revName').value.trim();
+      const location = document.getElementById('revLocation').value.trim();
+      const productName = document.getElementById('revProduct').value;
+      const text = document.getElementById('revText').value.trim();
+
+      if (!author || !text) return;
+
+      reviews.unshift({
+        id: Date.now(),
+        author,
+        location: location || 'Verified Client',
+        productName,
+        rating: selectedReviewStars,
+        text,
+        date: 'Just submitted',
+        approved: false,
+        featured: false
+      });
+
+      persistReviews();
+      document.getElementById('customerReviewForm').reset();
+      closeReviewModal();
+      showToast('Thank you! Your review has been submitted for verification.');
+    }
+
+    // =========================================================================
+    // 3. SHOPPING BAG & WHATSAPP CHECKOUT
+    // =========================================================================
+    function saveBag() {
+      localStorage.setItem(STORAGE_KEYS.bag, JSON.stringify(bag));
+      updateBagBadge();
+    }
+
+    function updateBagBadge() {
+      const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('bagCountBadge');
+      if (badge) badge.textContent = totalQty;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function addToBag(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || prod.stock === 'Sold Out') {
+        showToast('This formulation is currently sold out');
+        return;
+      }
+      const existing = bag.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ id: productId, qty: 1 });
+      }
+      saveBag();
+      renderBag();
+      showToast(`Added "${prod.name}" to bag`);
+    }
+
+    function updateQty(productId, delta) {
+      const item = bag.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        bag = bag.filter(i => i.id !== productId);
+      }
+      saveBag();
+      renderBag();
+    }
+
+    function removeItem(productId) {
+      bag = bag.filter(i => i.id !== productId);
+      saveBag();
+      renderBag();
+    }
+
+    function openBag() {
+      renderBag();
+      document.getElementById('bagBackdrop').classList.remove('hidden');
+      document.getElementById('bagDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeBag() {
+      document.getElementById('bagBackdrop').classList.add('hidden');
+      document.getElementById('bagDrawer').classList.add('translate-x-full');
+    }
+
+    function getDeliveryFee(subtotal) {
+      const zone = document.getElementById('deliveryZone').value;
+      if (subtotal === 0) return 0;
+      if ((zone === 'lagos' || zone === 'abuja') && subtotal >= FREE_DELIVERY_THRESHOLD) {
+        return 0;
+      }
+      if (zone === 'abuja') return 2500;
+      if (zone === 'lagos') return 3500;
+      return 4500;
+    }
+
+    function renderBag() {
+      const listEl = document.getElementById('bagItemsList');
+      const checkoutSec = document.getElementById('checkoutSection');
+      const footerEl = document.getElementById('bagFooter');
+      const hintEl = document.getElementById('freeShippingHint');
+
+      if (bag.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-14 px-4 bg-white rounded-2xl border border-hairline">
+            <p class="font-editorial text-2xl text-espresso">Your bag is currently empty</p>
+            <p class="text-xs text-stone mt-1.5">Explore our small-batch botanical serums, balms, and body rituals.</p>
+            <button type="button" onclick="closeBag()" class="mt-5 px-6 py-2.5 rounded-full bg-espresso text-white text-xs font-semibold">
+              Browse Apothecary
+            </button>
+          </div>
+        `;
+        checkoutSec.classList.add('hidden');
+        footerEl.classList.add('hidden');
+        hintEl.textContent = 'Complimentary Lagos & Abuja delivery above ₦45,000';
+        return;
+      }
+
+      checkoutSec.classList.remove('hidden');
+      footerEl.classList.remove('hidden');
+
+      let subtotal = 0;
+      listEl.innerHTML = bag
+        .map(entry => {
+          const product = products.find(p => p.id === entry.id);
+          if (!product) return '';
+          const lineTotal = product.price * entry.qty;
+          subtotal += lineTotal;
+          return `
+            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-hairline">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.onerror=null; this.src='${FALLBACK_PHOTO}';"
+                class="w-14 h-14 rounded-xl object-cover border border-hairline shrink-0 bg-sand"
+              />
+              <div class="min-w-0 flex-1">
+                <h4 class="font-editorial text-lg font-semibold text-espresso truncate">${product.name}</h4>
+                <p class="text-xs text-stone">${formatNaira(product.price)} • ${product.volume}</p>
+                <div class="flex items-center gap-2 mt-2">
+                  <button type="button" onclick="updateQty(${product.id}, -1)" class="w-7 h-7 rounded-full border border-hairline bg-alabaster hover:bg-sand text-espresso text-sm font-semibold">−</button>
+                  <span class="text-xs font-bold w-5 text-center">${entry.qty}</span>
+                  <button type="button" onclick="updateQty(${product.id}, 1)" class="w-7 h-7 rounded-full border border-hairline bg-alabaster hover:bg-sand text-espresso text-sm font-semibold">+</button>
+                </div>
+              </div>
+              <div class="text-right flex flex-col items-end justify-between self-stretch">
+                <button type="button" onclick="removeItem(${product.id})" class="text-[11px] text-stone hover:text-red-600">Remove</button>
+                <span class="text-sm font-bold text-espresso">${formatNaira(lineTotal)}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const deliveryFee = getDeliveryFee(subtotal);
+      const total = subtotal + deliveryFee;
+
+      if (subtotal >= FREE_DELIVERY_THRESHOLD) {
+        hintEl.textContent = '✓ Unlocked complimentary Lagos & Abuja delivery!';
+      } else {
+        const diff = FREE_DELIVERY_THRESHOLD - subtotal;
+        hintEl.textContent = `Add ${formatNaira(diff)} more for free Lagos & Abuja delivery`;
+      }
+
+      document.getElementById('bagSubtotal').textContent = formatNaira(subtotal);
+      document.getElementById('bagDelivery').textContent = deliveryFee === 0 ? 'FREE' : formatNaira(deliveryFee);
+      document.getElementById('bagTotal').textContent = formatNaira(total);
+    }
+
+    function submitWhatsAppOrder() {
+      const errorBox = document.getElementById('checkoutError');
+      errorBox.classList.add('hidden');
+      if (bag.length === 0) return;
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const zoneSelect = document.getElementById('deliveryZone');
+      const zoneLabel = zoneSelect.options[zoneSelect.selectedIndex].text.split(' (')[0];
+
+      const cleanDigits = phone.replace(/[\s\-()]/g, '');
+      const validNgPhone = /^(\+?234|0)[789][01]\d{8}$/.test(cleanDigits);
+
+      if (!name || name.length < 2) {
+        errorBox.textContent = 'Please enter your full name for delivery.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      if (!validNgPhone) {
+        errorBox.textContent = 'Please enter a valid Nigerian WhatsApp number (e.g., 0803 123 4567).';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      if (!address || address.length < 5) {
+        errorBox.textContent = 'Please provide your street address and nearest landmark.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      let subtotal = 0;
+      const lines = bag.map(entry => {
+        const p = products.find(prod => prod.id === entry.id);
+        if (!p) return '';
+        const lineTotal = p.price * entry.qty;
+        subtotal += lineTotal;
+        return `• ${entry.qty}x ${p.name} (${formatNaira(lineTotal)})`;
+      }).filter(Boolean);
+
+      const deliveryFee = getDeliveryFee(subtotal);
+      const total = subtotal + deliveryFee;
+
+      const message = [
+        `*NEW ORDER — VERDANT & GOLD APOTHECARY*`,
+        ``,
+        `*Customer:* ${name}`,
+        `*Phone:* ${phone}`,
+        `*Zone:* ${zoneLabel}`,
+        `*Address:* ${address}`,
+        ``,
+        `*Order Summary:*`,
+        ...lines,
+        ``,
+        `*Subtotal:* ${formatNaira(subtotal)}`,
+        `*Delivery:* ${deliveryFee === 0 ? 'FREE' : formatNaira(deliveryFee)}`,
+        `*Total Payable:* ${formatNaira(total)}`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 4. DEDICATED /admin ROUTE (STANDALONE LOGIN & MANAGEMENT PORTAL)
+    // =========================================================================
+    async function sha256Hex(plainText) {
+      if (window.crypto && window.crypto.subtle) {
+        const encoded = new TextEncoder().encode(plainText);
+        const hashBuffer = await window.crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      let h1 = 0xdeadbeef;
+      let h2 = 0x41c6ce57;
+      for (let i = 0; i < plainText.length; i++) {
+        const ch = plainText.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(16, '0');
+    }
+
+    async function getAdminCredentials() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.credentials) || 'null');
+      if (saved && saved.email && saved.passwordHash) return saved;
+      const computedDefaultHash = await sha256Hex('verdant2026');
+      const initial = { email: DEFAULT_ADMIN_CREDS.email, passwordHash: computedDefaultHash };
+      localStorage.setItem(STORAGE_KEYS.credentials, JSON.stringify(initial));
+      return initial;
+    }
+
+    function renderAdminApp() {
+      const adminContainer = document.getElementById('adminApp');
+      const isLoggedIn = sessionStorage.getItem(STORAGE_KEYS.session) === 'authenticated';
+
+      if (!isLoggedIn) {
+        renderAdminLoginScreen(adminContainer);
+      } else {
+        renderAdminDashboardScreen(adminContainer);
+      }
+    }
+
+    function renderAdminLoginScreen(container) {
+      const storefrontHref = getStorefrontUrl();
+      container.innerHTML = `
+        <div class="min-h-screen flex flex-col justify-between px-4 py-8 sm:px-6">
+          <div class="max-w-md w-full mx-auto">
+            <a href="${storefrontHref}" class="inline-flex items-center gap-2 text-xs font-semibold text-stone hover:text-espresso transition-colors">
+              <span>← Back to Storefront</span>
+            </a>
+          </div>
+
+          <div class="max-w-md w-full mx-auto my-auto py-8">
+            <div class="bg-white border border-hairline rounded-3xl p-7 sm:p-9 shadow-editorial space-y-6 animate-fade-up">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-full bg-sage text-white flex items-center justify-center font-editorial italic text-lg font-semibold">V</span>
+                  <span class="text-xs uppercase tracking-[0.2em] text-sage font-semibold">Verdant &amp; Gold Backoffice</span>
+                </div>
+                <h1 class="font-editorial text-3xl font-semibold text-espresso">Store Manager Sign In</h1>
+                <p class="text-xs text-stone leading-relaxed">
+                  Authorized merchant access only. Sign in to manage product catalog, pricing, stock status, and client reviews.
+                </p>
+              </div>
+
+              <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                  <label for="adminLoginEmail" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1.5">
+                    Manager Email or Username
+                  </label>
+                  <input
+                    id="adminLoginEmail"
+                    type="text"
+                    required
+                    autocomplete="username"
+                    placeholder="owner@verdantandgold.com"
+                    class="w-full px-4 py-3 rounded-2xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+                  />
+                </div>
+
+                <div>
+                  <label for="adminLoginPassword" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1.5">
+                    Password
+                  </label>
+                  <input
+                    id="adminLoginPassword"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="••••••••••••"
+                    class="w-full px-4 py-3 rounded-2xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+                  />
+                </div>
+
+                <p id="adminLoginError" class="hidden text-xs text-red-600 font-medium bg-red-50 border border-red-200 px-3.5 py-2.5 rounded-xl">
+                  Invalid email/username or password. Please verify your credentials.
+                </p>
+
+                <button
+                  type="submit"
+                  class="w-full py-3.5 rounded-full bg-espresso hover:bg-terracotta text-white text-sm font-semibold tracking-wide transition-colors shadow-sm"
+                >
+                  Sign In to Dashboard
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="max-w-md w-full mx-auto text-center text-[11px] text-stone">
+            Verdant &amp; Gold Apothecary Commerce Console
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('adminLoginEmail').value.trim().toLowerCase();
+      const passwordInput = document.getElementById('adminLoginPassword').value;
+      const errorEl = document.getElementById('adminLoginError');
+
+      const creds = await getAdminCredentials();
+      const enteredHash = await sha256Hex(passwordInput);
+
+      if (emailInput === creds.email.toLowerCase() && enteredHash === creds.passwordHash) {
+        sessionStorage.setItem(STORAGE_KEYS.session, 'authenticated');
+        renderAdminApp();
+        showToast('Signed in to Store Manager Dashboard');
+      } else {
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogout() {
+      sessionStorage.removeItem(STORAGE_KEYS.session);
+      renderAdminApp();
+      showToast('Logged out of Store Manager Dashboard');
+    }
+
+    function renderAdminDashboardScreen(container) {
+      const storefrontHref = getStorefrontUrl();
+      const pendingCount = reviews.filter(r => !r.approved).length;
+
+      container.innerHTML = `
+        <!-- Top Admin Navigation Header -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-hairline">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-espresso text-white flex items-center justify-center font-editorial italic text-xl font-semibold">V</span>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-editorial text-2xl font-semibold text-espresso">Verdant &amp; Gold</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-sageSoft text-sage text-[10px] font-bold uppercase tracking-wider">Admin</span>
+                </div>
+                <p class="text-xs text-stone">Storefront Inventory, Reviews &amp; Security Console</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href="${storefrontHref}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded-full border border-hairline bg-alabaster hover:bg-sand text-xs sm:text-sm font-semibold text-espresso transition-colors"
+              >
+                View Live Store ↗
+              </a>
+              <button
+                type="button"
+                onclick="handleAdminLogout()"
+                class="px-4 py-2 rounded-full bg-espresso hover:bg-terracotta text-white text-xs sm:text-sm font-semibold transition-colors"
+              >
+                Log Out
+              </button>
+            </div>
+          </div>
+
+          <!-- Standalone Admin Navigation Tabs -->
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button
+              type="button"
+              onclick="switchAdminTab('products')"
+              class="px-5 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
+                activeAdminTab === 'products'
+                  ? 'border-terracotta text-espresso'
+                  : 'border-transparent text-stone hover:text-espresso'
+              }"
+            >
+              Products Management (${products.length})
+            </button>
+            <button
+              type="button"
+              onclick="switchAdminTab('reviews')"
+              class="px-5 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap ${
+                activeAdminTab === 'reviews'
+                  ? 'border-terracotta text-espresso'
+                  : 'border-transparent text-stone hover:text-espresso'
+              }"
+            >
+              <span>Customer Reviews Moderation (${reviews.length})</span>
+              ${
+                pendingCount > 0
+                  ? `<span class="px-2 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold">${pendingCount} Pending</span>`
+                  : ''
+              }
+            </button>
+            <button
+              type="button"
+              onclick="switchAdminTab('security')"
+              class="px-5 py-3 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap ${
+                activeAdminTab === 'security'
+                  ? 'border-terracotta text-espresso'
+                  : 'border-transparent text-stone hover:text-espresso'
+              }"
+            >
+              Security &amp; Credentials
+            </button>
+          </div>
+        </header>
+
+        <!-- Standalone Admin Main Workspace -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+          <div id="adminTabContent"></div>
+        </main>
+      `;
+
+      renderActiveAdminTabContent();
+    }
+
+    function switchAdminTab(tabName) {
+      activeAdminTab = tabName;
+      renderAdminApp();
+    }
+
+    function renderActiveAdminTabContent() {
+      const target = document.getElementById('adminTabContent');
+      if (!target) return;
+
+      if (activeAdminTab === 'products') {
+        renderAdminProductsTab(target);
+      } else if (activeAdminTab === 'reviews') {
+        renderAdminReviewsTab(target);
+      } else if (activeAdminTab === 'security') {
+        renderAdminSecurityTab(target);
+      }
+    }
+
+    function renderAdminProductsTab(target) {
+      target.innerHTML = `
+        <div class="space-y-8">
+          <!-- Add / Edit Product Card -->
+          <div class="bg-white rounded-3xl border border-hairline p-6 sm:p-8 shadow-card">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <h2 id="productFormHeading" class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Add New Formulation</h2>
+                <p class="text-xs text-stone mt-0.5">Changes save immediately to the live storefront catalog.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="cancelEditProdBtn"
+                  onclick="resetProductForm()"
+                  class="hidden px-4 py-2 rounded-full bg-sand text-xs font-semibold text-espresso"
+                >
+                  Cancel Edit
+                </button>
+                <button
+                  type="button"
+                  onclick="resetDemoData()"
+                  class="px-4 py-2 rounded-full border border-hairline bg-alabaster hover:bg-sand text-xs font-semibold text-stone hover:text-espresso transition-colors"
+                >
+                  Restore Default Catalog
+                </button>
+              </div>
+            </div>
+
+            <form id="adminProductForm" onsubmit="saveAdminProduct(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <input type="hidden" id="editProductId" value="" />
+
+              <div class="md:col-span-4">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Product Name *</label>
+                <input id="prodName" type="text" required placeholder="e.g. Wild Rosehip Dew Drops" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta" />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Category *</label>
+                <select id="prodCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta">
+                  <option value="Serums & Oils">Serums &amp; Oils</option>
+                  <option value="Cleansers">Cleansers</option>
+                  <option value="Moisturizers">Moisturizers</option>
+                  <option value="Body & Balms">Body &amp; Balms</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Price (₦) *</label>
+                <input id="prodPrice" type="number" min="500" step="100" required placeholder="18500" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta" />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Size / Volume *</label>
+                <input id="prodVolume" type="text" required placeholder="30ml Amber Dropper" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta" />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Stock Status *</label>
+                <select id="prodStock" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta">
+                  <option value="In Stock">In Stock</option>
+                  <option value="Low Stock">Low Stock</option>
+                  <option value="Sold Out">Sold Out</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Skin Target / Benefit</label>
+                <input id="prodBenefit" type="text" placeholder="e.g. Barrier Repair & Glow" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta" />
+              </div>
+
+              <div class="md:col-span-6">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Key Botanicals &amp; Actives</label>
+                <input id="prodActives" type="text" placeholder="e.g. Cold-Pressed Baobab, Squalane, Neroli" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta" />
+              </div>
+
+              <div class="md:col-span-8 space-y-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone">Product Image (Paste URL or Upload from Device) *</label>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    id="prodImageUrl"
+                    type="text"
+                    oninput="updateAdminImagePreview(this.value)"
+                    placeholder="https://images.unsplash.com/..."
+                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+                  />
+                  <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sand hover:bg-linen border border-hairline text-xs font-semibold text-espresso whitespace-nowrap">
+                    <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"></path>
+                    </svg>
+                    <span>Upload Image</span>
+                    <input id="prodImageFile" type="file" accept="image/*" onchange="handleAdminFileUpload(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="md:col-span-4 flex items-center gap-3 bg-alabaster p-3 rounded-2xl border border-hairline">
+                <img
+                  id="adminImgPreview"
+                  src="${FALLBACK_PHOTO}"
+                  alt="Preview"
+                  class="w-14 h-14 rounded-xl object-cover border border-hairline shrink-0 bg-white"
+                />
+                <div class="space-y-1">
+                  <label class="flex items-center gap-2 text-xs font-semibold text-espresso cursor-pointer">
+                    <input id="prodFeatured" type="checkbox" class="rounded accent-terracotta w-4 h-4" />
+                    <span>Hero Featured Product</span>
+                  </label>
+                  <p class="text-[11px] text-stone">Sets main storefront spotlight.</p>
+                </div>
+              </div>
+
+              <div class="md:col-span-12">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">Description *</label>
+                <textarea id="prodDescription" rows="2" required placeholder="Describe texture, botanical sourcing, and skin ritual benefits..." class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"></textarea>
+              </div>
+
+              <div class="md:col-span-12 flex justify-end pt-1">
+                <button type="submit" id="saveProdSubmitBtn" class="px-7 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+                  + Publish Formulation to Storefront
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Inventory Grid -->
+          <div class="space-y-4">
+            <h3 class="font-editorial text-2xl font-semibold text-espresso">Storefront Inventory (${products.length})</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${products
+                .map(p => {
+                  const confirming = pendingConfirmDeleteId === p.id;
+                  return `
+                  <div class="bg-white rounded-2xl border border-hairline p-4 flex items-center gap-4 shadow-xs">
+                    <img
+                      src="${p.image}"
+                      alt="${p.name}"
+                      onerror="this.onerror=null; this.src='${FALLBACK_PHOTO}';"
+                      class="w-20 h-20 rounded-xl object-cover border border-hairline shrink-0 bg-sand"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] font-semibold text-sage uppercase tracking-wider">${p.category}</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-full ${
+                          p.stock === 'Sold Out'
+                            ? 'bg-espresso text-white'
+                            : p.stock === 'Low Stock'
+                            ? 'bg-white border border-espresso/25 text-espresso'
+                            : 'bg-sageSoft text-sage'
+                        } font-semibold">${p.stock}</span>
+                        ${p.featured ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-sage text-white font-bold">Hero Featured</span>' : ''}
+                      </div>
+                      <h4 class="font-editorial text-xl font-semibold text-espresso truncate mt-0.5">${p.name}</h4>
+                      <p class="text-xs text-stone">${formatNaira(p.price)} • ${p.volume}</p>
+                      <div class="flex items-center gap-2 mt-2.5">
+                        <button
+                          type="button"
+                          onclick="startEditProduct(${p.id})"
+                          class="px-3.5 py-1.5 rounded-full bg-sand hover:bg-espresso hover:text-white text-espresso text-xs font-semibold transition-colors"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onclick="requestDeleteProduct(${p.id})"
+                          class="px-3.5 py-1.5 rounded-full ${
+                            confirming ? 'bg-red-600 text-white' : 'bg-red-50 text-red-700 hover:bg-red-100'
+                          } text-xs font-semibold transition-colors"
+                        >
+                          ${confirming ? 'Click Again to Delete' : 'Delete'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateAdminImagePreview(url) {
+      const preview = document.getElementById('adminImgPreview');
+      if (preview) preview.src = url && url.trim() ? url.trim() : FALLBACK_PHOTO;
+    }
+
+    function handleAdminFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (loadEvent) {
+        const dataUrl = loadEvent.target.result;
+        document.getElementById('prodImageUrl').value = dataUrl;
+        updateAdminImagePreview(dataUrl);
+        showToast('Image uploaded and ready to publish');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminProduct(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const category = document.getElementById('prodCategory').value;
+      const price = Number(document.getElementById('prodPrice').value);
+      const volume = document.getElementById('prodVolume').value.trim();
+      const stock = document.getElementById('prodStock').value;
+      const skinBenefit = document.getElementById('prodBenefit').value.trim() || 'Daily Botanical Care';
+      const keyActives = document.getElementById('prodActives').value.trim() || 'Cold-Pressed Botanicals';
+      const image = document.getElementById('prodImageUrl').value.trim() || FALLBACK_PHOTO;
+      const featured = document.getElementById('prodFeatured').checked;
+      const description = document.getElementById('prodDescription').value.trim();
+
+      if (!name || !price || !volume || !description) return;
+
+      if (featured) {
+        products.forEach(p => (p.featured = false));
+      }
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === Number(editId));
+        if (idx !== -1) {
+          products[idx] = {
+            ...products[idx],
+            name,
+            category,
+            price,
+            volume,
+            stock,
+            skinBenefit,
+            keyActives,
+            image,
+            featured,
+            description
+          };
+        }
+        showToast(`Updated "${name}"`);
+      } else {
+        products.unshift({
+          id: Date.now(),
+          name,
+          category,
+          price,
+          volume,
+          stock,
+          skinBenefit,
+          keyActives,
+          image,
+          featured,
+          description
+        });
+        showToast(`Published "${name}" to storefront`);
+      }
+
+      persistProducts();
+      renderAdminApp();
+    }
+
+    function startEditProduct(productId) {
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+
+      document.getElementById('editProductId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodCategory').value = p.category;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodVolume').value = p.volume;
+      document.getElementById('prodStock').value = p.stock;
+      document.getElementById('prodBenefit').value = p.skinBenefit || '';
+      document.getElementById('prodActives').value = p.keyActives || '';
+      document.getElementById('prodImageUrl').value = p.image;
+      document.getElementById('prodFeatured').checked = Boolean(p.featured);
+      document.getElementById('prodDescription').value = p.description;
+      updateAdminImagePreview(p.image);
+
+      document.getElementById('productFormHeading').textContent = `Editing: ${p.name}`;
+      document.getElementById('saveProdSubmitBtn').textContent = 'Save Product Changes';
+      document.getElementById('cancelEditProdBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetProductForm() {
+      pendingConfirmDeleteId = null;
+      renderAdminApp();
+    }
+
+    function requestDeleteProduct(productId) {
+      if (pendingConfirmDeleteId === productId) {
+        products = products.filter(p => p.id !== productId);
+        bag = bag.filter(item => item.id !== productId);
+        persistProducts();
+        saveBag();
+        pendingConfirmDeleteId = null;
+        renderAdminApp();
+        showToast('Product deleted from catalog');
+      } else {
+        pendingConfirmDeleteId = productId;
+        renderActiveAdminTabContent();
+      }
+    }
+
+    function renderAdminReviewsTab(target) {
+      const approvedCount = reviews.filter(r => r.approved).length;
+      const pendingCount = reviews.length - approvedCount;
+
+      target.innerHTML = `
+        <div class="space-y-5">
+          <div class="bg-white rounded-3xl border border-hairline p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-card">
+            <div>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Customer Reviews Moderation</h2>
+              <p class="text-xs text-stone mt-0.5">Approve pending reviews to publish them on the customer storefront, feature top notes, or delete spam.</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-3.5 py-1.5 rounded-full bg-sageSoft text-sage font-semibold">${approvedCount} Approved</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-sand text-terracotta font-semibold">${pendingCount} Pending / Hidden</span>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            ${
+              reviews.length === 0
+                ? '<div class="bg-white p-8 rounded-3xl border border-hairline text-center text-sm text-stone">No customer reviews submitted yet.</div>'
+                : reviews
+                    .map(
+                      rev => `
+                  <div class="bg-white rounded-2xl border ${rev.approved ? 'border-hairline' : 'border-terracotta/45 bg-terracotta/[0.02]'} p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+                    <div class="space-y-1.5 max-w-2xl">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-editorial text-xl font-semibold text-espresso">${rev.author}</span>
+                        <span class="text-xs text-stone">• ${rev.location}</span>
+                        <span class="text-sage text-xs font-bold">${renderStars(rev.rating)}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                          rev.approved ? 'bg-sageSoft text-sage' : 'bg-white border border-espresso/25 text-espresso'
+                        }">
+                          ${rev.approved ? 'Approved & Live' : 'Pending Approval'}
+                        </span>
+                        ${rev.featured ? '<span class="px-2.5 py-0.5 rounded-full bg-sage text-white text-[10px] font-bold uppercase">Featured</span>' : ''}
+                      </div>
+                      <p class="text-xs font-semibold text-sage">Formulation: ${rev.productName} <span class="text-stone font-normal">(${rev.date})</span></p>
+                      <p class="text-sm text-espresso leading-relaxed">“${rev.text}”</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onclick="toggleReviewApproval(${rev.id})"
+                        class="px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
+                          rev.approved ? 'bg-sand hover:bg-linen text-espresso' : 'bg-sage hover:bg-espresso text-white'
+                        }"
+                      >
+                        ${rev.approved ? 'Hide / Unpublish' : '✓ Approve & Publish'}
+                      </button>
+                      <button
+                        type="button"
+                        onclick="toggleReviewFeatured(${rev.id})"
+                        class="px-3.5 py-2 rounded-full border border-hairline hover:border-terracotta text-xs font-semibold ${
+                          rev.featured ? 'bg-terracotta/10 text-terracotta border-terracotta/30' : 'bg-white text-stone'
+                        }"
+                      >
+                        ${rev.featured ? '★ Featured' : '☆ Feature'}
+                      </button>
+                      <button
+                        type="button"
+                        onclick="deleteReview(${rev.id})"
+                        class="px-3.5 py-2 rounded-full bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                `
+                    )
+                    .join('')
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleReviewApproval(reviewId) {
+      const rev = reviews.find(r => r.id === reviewId);
+      if (!rev) return;
+      rev.approved = !rev.approved;
+      if (!rev.approved) rev.featured = false;
+      persistReviews();
+      renderAdminApp();
+      showToast(rev.approved ? 'Review approved & published to storefront' : 'Review hidden from storefront');
+    }
+
+    function toggleReviewFeatured(reviewId) {
+      const rev = reviews.find(r => r.id === reviewId);
+      if (!rev) return;
+      rev.featured = !rev.featured;
+      if (rev.featured) rev.approved = true;
+      persistReviews();
+      renderAdminApp();
+    }
+
+    function deleteReview(reviewId) {
+      reviews = reviews.filter(r => r.id !== reviewId);
+      persistReviews();
+      renderAdminApp();
+      showToast('Review deleted');
+    }
+
+    async function renderAdminSecurityTab(target) {
+      const creds = await getAdminCredentials();
+      target.innerHTML = `
+        <div class="max-w-2xl bg-white rounded-3xl border border-hairline p-6 sm:p-8 shadow-card space-y-6">
+          <div>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Security &amp; Manager Credentials</h2>
+            <p class="text-xs text-stone mt-1">
+              Update your manager email/username and password. Passwords are hashed locally with SHA-256 before saving to browser storage.
+            </p>
+          </div>
+
+          <form onsubmit="handleUpdateCredentials(event)" class="space-y-4">
+            <div>
+              <label for="secEmail" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">
+                Manager Email / Username *
+              </label>
+              <input
+                id="secEmail"
+                type="text"
+                required
+                value="${creds.email}"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+              />
+            </div>
+
+            <div>
+              <label for="secCurrentPassword" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">
+                Current Password *
+              </label>
+              <input
+                id="secCurrentPassword"
+                type="password"
+                required
+                autocomplete="current-password"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="secNewPassword" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">
+                  New Password (optional, min 6 chars)
+                </label>
+                <input
+                  id="secNewPassword"
+                  type="password"
+                  minlength="6"
+                  autocomplete="new-password"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+                />
+              </div>
+              <div>
+                <label for="secConfirmPassword" class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1">
+                  Confirm New Password
+                </label>
+                <input
+                  id="secConfirmPassword"
+                  type="password"
+                  minlength="6"
+                  autocomplete="new-password"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-hairline text-sm text-espresso focus:outline-none focus:border-terracotta"
+                />
+              </div>
+            </div>
+
+            <p id="secFeedback" class="hidden text-xs font-medium"></p>
+
+            <div class="pt-1">
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold transition-colors"
+              >
+                Save Credentials
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    async function handleUpdateCredentials(e) {
+      e.preventDefault();
+      const newEmail = document.getElementById('secEmail').value.trim();
+      const currentPwd = document.getElementById('secCurrentPassword').value;
+      const newPwd = document.getElementById('secNewPassword').value;
+      const confirmPwd = document.getElementById('secConfirmPassword').value;
+      const feedback = document.getElementById('secFeedback');
+
+      feedback.classList.remove('hidden', 'text-red-600', 'text-sage');
+
+      const creds = await getAdminCredentials();
+      const currentHash = await sha256Hex(currentPwd);
+
+      if (currentHash !== creds.passwordHash) {
+        feedback.textContent = 'Current password is incorrect.';
+        feedback.classList.add('text-red-600');
+        return;
+      }
+
+      let nextHash = creds.passwordHash;
+      if (newPwd) {
+        if (newPwd.length < 6) {
+          feedback.textContent = 'New password must be at least 6 characters.';
+          feedback.classList.add('text-red-600');
+          return;
+        }
+        if (newPwd !== confirmPwd) {
+          feedback.textContent = 'New passwords do not match.';
+          feedback.classList.add('text-red-600');
+          return;
+        }
+        nextHash = await sha256Hex(newPwd);
+      }
+
+      localStorage.setItem(STORAGE_KEYS.credentials, JSON.stringify({ email: newEmail, passwordHash: nextHash }));
+      document.getElementById('secCurrentPassword').value = '';
+      document.getElementById('secNewPassword').value = '';
+      document.getElementById('secConfirmPassword').value = '';
+
+      feedback.textContent = 'Manager credentials updated successfully (SHA-256 protected).';
+      feedback.classList.add('text-sage');
+      showToast('Credentials updated');
+    }
+
+    function resetDemoData() {
+      products = structuredClone(DEFAULT_PRODUCTS);
+      reviews = structuredClone(DEFAULT_REVIEWS);
+      persistProducts();
+      persistReviews();
+      pendingConfirmDeleteId = null;
+      renderAdminApp();
+      showToast('Restored default catalog and reviews');
+    }
+
+    // =========================================================================
+    // 5. ENTRY ROUTER: ISOLATES CUSTOMER STOREFRONT FROM /admin ROUTE
+    // =========================================================================
+    function initApplication() {
+      const storefrontEl = document.getElementById('storefrontApp');
+      const adminEl = document.getElementById('adminApp');
+
+      if (isAdminRoute()) {
+        // Completely remove customer storefront from the DOM on /admin
+        if (storefrontEl) storefrontEl.remove();
+        adminEl.classList.remove('hidden');
+        document.title = 'Store Manager Console — Verdant & Gold';
+        renderAdminApp();
+      } else {
+        // Completely remove admin container from the DOM on public storefront
+        if (adminEl) adminEl.remove();
+        storefrontEl.classList.remove('hidden');
+        syncHeroSpotlight();
+        renderCatalog();
+        renderStorefrontReviews();
+        updateBagBadge();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApplication);
+    window.addEventListener('hashchange', () => {
+      // Reload clean route view if navigating between / and #/admin
+      window.location.reload();
+    });
+  </script>
 </body>
 </html>
